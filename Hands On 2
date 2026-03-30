@@ -1,0 +1,125 @@
+import java.util.Scanner;
+
+public class ListaExercicios {
+    public static void main(String[] args) {
+
+        // =========================
+        // EXERCÍCIO 1
+        // =========================
+        System.out.println("EXERCÍCIO 1:");
+        System.out.println(" +\"\"\"\"\"+");
+        System.out.println("[| o o |]");
+        System.out.println(" |  ^  |");
+        System.out.println(" | '-' |");
+        System.out.println(" +-----+");
+
+        System.out.println("\n----------------------\n");
+
+        // =========================
+        // EXERCÍCIO 2
+        // =========================
+        System.out.println("EXERCÍCIO 2:");
+
+        double x1 = 25;
+        double y1 = 35;
+        double x2 = 35.5;
+        double y2 = 25.5;
+
+        double raio = 6371.01;
+
+        x1 = Math.toRadians(x1);
+        y1 = Math.toRadians(y1);
+        x2 = Math.toRadians(x2);
+        y2 = Math.toRadians(y2);
+
+        double distancia = raio * Math.acos(
+                Math.sin(x1) * Math.sin(x2) +
+                        Math.cos(x1) * Math.cos(x2) * Math.cos(y1 - y2)
+        );
+
+        System.out.println("A distância entre esses pontos é: " + distancia + " km");
+
+        System.out.println("\n----------------------\n");
+
+        // =========================
+        // EXERCÍCIO 3
+        // =========================
+        System.out.println("EXERCÍCIO 3:");
+
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Digite uma frase: ");
+        String texto = sc.nextLine();
+
+        int letras = 0;
+        int numeros = 0;
+        int espacos = 0;
+        int outros = 0;
+
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+
+            if (Character.isLetter(c)) {
+                letras++;
+            } else if (Character.isDigit(c)) {
+                numeros++;
+            } else if (Character.isSpaceChar(c)) {
+                espacos++;
+            } else {
+                outros++;
+            }
+        }
+
+        System.out.println("Letras: " + letras);
+        System.out.println("Números: " + numeros);
+        System.out.println("Espaços: " + espacos);
+        System.out.println("Outros: " + outros);
+
+        System.out.println("\n----------------------\n");
+
+        // =========================
+        // EXERCÍCIO 4
+        // =========================
+        System.out.println("EXERCÍCIO 4:");
+
+        int tentativas = 0;
+        char resposta;
+
+        do {
+            tentativas++;
+
+            System.out.println("Quanto é 2 + 2?");
+            System.out.println("(a) 3");
+            System.out.println("(b) 4");
+            System.out.println("(c) 5");
+            System.out.println("(d) 6");
+            System.out.println("(e) 7");
+            System.out.print("Escolha uma opção: ");
+
+            resposta = sc.next().charAt(0);
+
+            switch (resposta) {
+                case 'b':
+                    System.out.println("Resposta correta na tentativa " + tentativas);
+                    break;
+
+                case 'a':
+                case 'c':
+                case 'd':
+                case 'e':
+                    System.out.println("Resposta incorreta");
+                    break;
+
+                default:
+                    System.out.println("Opção inválida");
+            }
+
+        } while (resposta != 'b' && tentativas < 3);
+
+        if (resposta != 'b' && tentativas == 3) {
+            System.out.println("Resposta incorreta nas 3 tentativas");
+        }
+
+        sc.close();
+    }
+}
